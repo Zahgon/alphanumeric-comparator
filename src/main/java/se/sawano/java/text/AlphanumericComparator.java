@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package se.sawano.java.text;
 
 import java.nio.CharBuffer;
 import java.text.Collator;
 import java.util.Comparator;
 import java.util.Locale;
-
 import static java.nio.CharBuffer.wrap;
 import static java.util.Objects.requireNonNull;
 
@@ -67,23 +65,7 @@ public class AlphanumericComparator implements Comparator<CharSequence> {
 
     @Override
     public int compare(final CharSequence s1, final CharSequence s2) {
-        final CharBuffer b1 = wrap(s1);
-        final CharBuffer b2 = wrap(s2);
-
-        while (b1.hasRemaining() && b2.hasRemaining()) {
-            moveWindow(b1);
-            moveWindow(b2);
-
-            final int result = compare(b1, b2);
-            if (result != 0) {
-                return result;
-            }
-
-            prepareForNextIteration(b1);
-            prepareForNextIteration(b2);
-        }
-
-        return s1.length() - s2.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void moveWindow(final CharBuffer buffer) {
@@ -93,19 +75,17 @@ public class AlphanumericComparator implements Comparator<CharSequence> {
         while (end < buffer.limit() && isNumerical == isDigit(buffer.get(end))) {
             ++end;
             if (isNumerical && (start + 1 < buffer.limit()) && isZero(buffer.get(start)) && isDigit(buffer.get(end))) {
-                ++start; // trim leading zeros
+                // trim leading zeros
+                ++start;
             }
         }
-
-        buffer.position(start)
-              .limit(end);
+        buffer.position(start).limit(end);
     }
 
     private int compare(final CharBuffer b1, final CharBuffer b2) {
         if (isNumerical(b1) && isNumerical(b2)) {
             return compareNumerically(b1, b2);
         }
-
         return compareAsStrings(b1, b2);
     }
 
@@ -136,8 +116,7 @@ public class AlphanumericComparator implements Comparator<CharSequence> {
     }
 
     private void prepareForNextIteration(final CharBuffer buffer) {
-        buffer.position(buffer.limit())
-              .limit(buffer.capacity());
+        buffer.position(buffer.limit()).limit(buffer.capacity());
     }
 
     private int compareAsStrings(final CharBuffer b1, final CharBuffer b2) {
@@ -150,5 +129,4 @@ public class AlphanumericComparator implements Comparator<CharSequence> {
     private boolean isZero(final char c) {
         return c == '0';
     }
-
 }
